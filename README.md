@@ -1,6 +1,8 @@
 # learning-rag
 
-Hands-on prototypes I build to learn AI and platform engineering by doing.
+**I'm a platform product owner who learns AI by building it.** This repo holds hands-on prototypes covering retrieval-augmented generation (RAG), evaluation and platform engineering. I build them to understand the trade-offs my engineering teams face, not just talk about them.
+
+**Headline result:** retrieval over my own learning notes (6 notes, 44 chunks) scores **hit rate @3 = 100%** and **MRR = 1.00** on 8 test questions, measured automatically on every run.
 
 | Project | What it shows |
 |---|---|
@@ -46,6 +48,18 @@ python run_pipeline.py --embed minilm
 ## Why the eval step
 
 A retrieval system you can't measure is one you can't trust or improve. Each test question names the note that should answer it, so every change to chunking, embeddings or notes gets a score you can compare with the last run.
+
+## What I learned
+
+- **Evaluation comes first.** Without a test set, "it feels better" is the only signal, and that's how AI products drift.
+- **A perfect score on a small set isn't the finish line.** 100% on 8 questions means the test set needs harder, paraphrased questions before the score means much.
+- **Offline vs neural embeddings is a product trade-off.** LSA is free, fast and private; a neural model like MiniLM handles meaning better but adds a download and a dependency.
+
+## Next
+
+- Grow the test set with harder, paraphrased questions and compare LSA with MiniLM
+- Add an LLM answer step on top of retrieval, with answer-quality evals
+- Run the eval as a CI gate so a drop in score blocks the change
 
 ## Add your own notes
 
